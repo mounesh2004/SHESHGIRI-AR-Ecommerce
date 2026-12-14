@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AR Room Designer</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      text-align: center;
+    }
+
+    h2 {
+      margin: 15px 0;
+    }
+
+    #controls {
+      margin: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    canvas {
+      border: 2px solid #ccc;
+      margin-top: 10px;
+      background: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>🛋️ AR Room Designer</h2>
+
+<div id="controls">
+  <input type="file" accept="image/*" id="roomInput">
+
+  <br><br>
+
+  <button onclick="addFurniture('assets/sofa.png')">Add Sofa</button>
+  <button onclick="addFurniture('assets/chair.png')">Add Chair</button>
+  <button onclick="addFurniture('assets/table.png')">Add Table</button>
+
+  <br><br>
+
+  <button onclick="saveImage()" style="background:#28a745;">
+    Save Designed Room
+  </button>
+</div>
+
+<canvas id="canvas" width="800" height="500"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let roomImage = null;
+let objects = [];
+let activeObj = null;
+let offsetX = 0;
+let offsetY = 0;
+
+/* Load room image */
+document.getElementById("roomInput").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const img = new Image();
+  img.onload = () => {
+    roomImage = img;
+    draw();
+  };
+  img.src = URL.createObjectURL(file);
+});
+
+/* Add furniture */
+function addFurniture(src) {
+  const img = new Image();
+  img.onload = () => {
+    objects.push({
+      img,
+      x: 200,
+      y: 250,
+      w: 150,
+      h: 100
+    });
+    draw();
+  };
+  img.src = src;
+}
+
+/* Draw everything */
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (roomImage) {
+    ctx.drawImage(roomImage, 0, 0, canvas.width, canvas.height);
+  }
+
+  objects.forEach(obj => {
+    ctx.drawImage(obj.img, obj.x, obj.y, obj.w, obj.h);
+  });
+}
+
+/* Drag functionality */
+canvas.addEventListener("mousedown", e => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+
+  for (let i = objects.length - 1; i >= 0; i--) {
+    const o = objects[i];
+    if (
+      mx > o.x && mx < o.x + o.w &&
+      my > o.y && my < o.y + o.h
+    ) {
+      activeObj = o;
+      offsetX = mx - o.x;
+      offsetY = my - o.y;
+      return;
+    }
+  }
+});
+
+canvas.addEventListener("mousemove", e => {
+  if (!activeObj) return;
+
+  const rect = canvas.getBoundingClientRect();
+  activeObj.x = e.clientX - rect.left - offsetX;
+  activeObj.y = e.clientY - rect.top - offsetY;
+  draw();
+});
+
+canvas.addEventListener("mouseup", () => activeObj = null);
+
+/* Resize using mouse wheel */
+canvas.addEventListener("wheel", e => {
+  if (!activeObj) return;
+  e.preventDefault();
+
+  activeObj.w += e.deltaY * -0.05;
+  activeObj.h += e.deltaY * -0.05;
+
+  draw();
+});
+
+/* Save image */
+function saveImage() {
+  const link = document.createElement("a");
+  link.download = "room-design.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+</script>
+
+</body>
+</html>

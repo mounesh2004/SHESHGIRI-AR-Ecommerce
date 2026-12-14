@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a16">
+<title>Beauty Studio | Sheshgiri</title>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0d1712;--panel:#15231b;--panel2:#1b2c22;--line:rgba(255,255,255,.09);--text:#f5f7f3;--muted:#a6b4a9;--gold:#d5b77d;--green:#b5d1bd;--white:#fff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+body{min-height:100vh;background:radial-gradient(ellipse at 55% -10%,#2a4737 0%,#14231a 42%,#0c1510 82%)}
+button{font:inherit;cursor:pointer;border:0}
+.topbar{height:76px;padding:0 clamp(18px,4vw,58px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(9,17,12,.55);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:800 16px Manrope,sans-serif;letter-spacing:2px}
+.brand-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:var(--gold);color:#17231b;font:800 17px Manrope}
+.brand small{display:block;color:var(--muted);font:600 9px 'DM Sans';letter-spacing:2.4px;margin-top:3px}
+.top-actions{display:flex;gap:10px;align-items:center}.top-link{color:#d9e4dc;text-decoration:none;font-size:13px;font-weight:600;padding:10px 14px;border-radius:999px}.top-link:hover{background:#ffffff12}
+.btn{border-radius:999px;padding:12px 17px;font-size:13px;font-weight:700;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-gold{background:var(--gold);color:#19241c}.btn-gold:hover{background:#e2c995;transform:translateY(-1px)}
+.btn-outline{border:1px solid #53675a;background:transparent;color:#f5f7f3}.btn-outline:hover{background:#ffffff12}
+.main{max-width:1320px;margin:auto;padding:36px clamp(16px,4vw,54px) 60px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.kicker{color:var(--gold);font-size:10px;letter-spacing:2.6px;font-weight:800;text-transform:uppercase}
+h1{font:800 clamp(29px,4vw,43px)/1.08 Manrope,sans-serif;letter-spacing:-1.7px;margin:10px 0 8px}
+.intro p{margin:0;color:var(--muted);font-size:14px;line-height:1.65;max-width:580px}
+.live-pill{white-space:nowrap;border:1px solid #496353;background:#1b3024;color:#c5d9ca;border-radius:999px;padding:9px 13px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:8px}
+.live-dot{width:7px;height:7px;background:#8fcea2;border-radius:50%;box-shadow:0 0 0 4px #8fcea222}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:stretch}
+.preview-card,.control-card{background:linear-gradient(145deg,#17271e,#111c16);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 70px #0003}
+.preview-card{padding:14px;min-width:0}
+.preview-head{display:flex;justify-content:space-between;align-items:center;padding:4px 5px 13px;gap:12px}
+.preview-head strong{font:700 13px Manrope}.preview-head span{color:var(--muted);font-size:11px}
+.camera-frame{position:relative;width:100%;aspect-ratio:4/3;max-height:660px;min-height:280px;background:radial-gradient(ellipse at center,#25392d,#0a100c);border-radius:17px;overflow:hidden;display:grid;place-items:center}
+#video{display:none}#canvas{width:100%;height:100%;object-fit:contain;display:block}
+.placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none}
+.camera-icon{width:62px;height:62px;border-radius:20px;border:1px solid #66796b;background:#ffffff0a;display:grid;place-items:center;font-size:26px;margin-bottom:17px}
+.placeholder h2{font:700 17px Manrope;margin:0 0 7px}.placeholder p{font-size:12px;color:var(--muted);line-height:1.6;max-width:290px;margin:0}
+.preview-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 4px 2px}.status{font-size:11px;color:var(--muted);line-height:1.5}.preview-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.control-card{padding:22px;display:flex;flex-direction:column;gap:22px}
+.control-section{border-bottom:1px solid var(--line);padding-bottom:19px}.control-section:last-child{border:0;padding:0}
+.section-label{font:700 12px Manrope;letter-spacing:.2px;margin:0 0 13px;color:#f2f5f0}
+.look-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.look{background:#1d3025;border:1px solid #334a3a;border-radius:14px;padding:13px 10px;text-align:left;color:#edf3ed;min-height:84px;transition:.2s}
+.look:hover{border-color:#9ab69f;background:#243b2c}.look.active{border-color:var(--gold);background:#3a3425;box-shadow:inset 0 0 0 1px #d5b77d55}
+.look-icon{font-size:19px;display:block;margin-bottom:8px}.look strong{display:block;font-size:11px}.look small{display:block;color:#9fb0a3;font-size:10px;margin-top:4px}
+.shade-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.shade{width:34px;height:34px;border-radius:50%;border:2px solid #ffffff30;box-shadow:0 0 0 2px transparent;position:relative}
+.shade.active{box-shadow:0 0 0 2px var(--gold)}
+.shade[data-color="ruby"]{background:#a91437}.shade[data-color="rose"]{background:#d75b80}.shade[data-color="nude"]{background:#b77960}.shade[data-color="berry"]{background:#76334f}.shade[data-color="coral"]{background:#e47761}
+.shade-note{font-size:11px;color:var(--muted);margin-top:10px}
+.control-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.control-actions .btn{width:100%;padding:12px 9px}
+.tip{border:1px solid #34483a;background:#1a2c20;border-radius:14px;padding:13px;color:#b6c6b9;font-size:11px;line-height:1.6}
+#effectSelector{position:fixed;inset:0;z-index:50;background:rgba(4,10,7,.74);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal{width:min(520px,100%);padding:30px;border-radius:24px;background:#f8faf7;color:#1b2820;box-shadow:0 30px 100px #0008}
+.modal .kicker{color:#52785e}.modal h2{font:800 28px Manrope;letter-spacing:-1px;margin:10px 0 8px}.modal p{font-size:13px;line-height:1.65;color:#65736a;margin:0 0 20px}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-choice{padding:15px;border-radius:14px;background:#edf3ee;border:1px solid #dce7dd;text-align:left;color:#1e3928}
+.modal-choice:hover{background:#dce9df}.modal-choice strong{display:block;font-size:13px}.modal-choice span{display:block;color:#64756a;font-size:11px;margin-top:5px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#eaf3eb;color:#1e4a2d;padding:12px 17px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 10px 35px #0004;z-index:80;display:none}
+@media(max-width:900px){.studio{grid-template-columns:1fr}.control-card{display:grid;grid-template-columns:1fr 1fr;gap:18px}.control-section{border:0;padding:0}.tip{grid-column:1/-1}}
+@media(max-width:600px){.topbar{height:64px;padding:0 15px}.top-link{display:none}.main{padding:25px 12px 35px}.intro{display:block;margin-bottom:18px}.live-pill{display:inline-flex;margin-top:14px}.preview-card{padding:9px;border-radius:18px}.camera-frame{aspect-ratio:3/4;min-height:320px}.preview-footer{align-items:flex-start;flex-direction:column}.control-card{display:flex;padding:17px;border-radius:18px;gap:18px}.control-section{border-bottom:1px solid var(--line);padding-bottom:17px}.modal{padding:23px 19px}.modal h2{font-size:24px}.look-grid{gap:8px}.look{min-height:78px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="index.html"><span class="brand-icon">S</span><span>SHESHGIRI<small>VIRTUAL BEAUTY STUDIO</small></span></a>
+ <div class="top-actions"><a class="top-link" href="index.html">← Back to shopping</a><button class="btn btn-outline" onclick="showSelector()">Change experience</button></div>
+</header>
+<main class="main">
+ <section class="intro">
+  <div><div class="kicker">The virtual beauty counter</div><h1>Find your signature look.</h1><p>Try beauty styles in real time. Choose a look, explore shades and see your preview through the camera.</p></div>
+  <div class="live-pill"><span class="live-dot"></span> LIVE TRY-ON STUDIO</div>
+ </section>
+ <section class="studio">
+  <div class="preview-card">
+   <div class="preview-head"><strong>Live preview</strong><span id="previewMode">Camera not started</span></div>
+   <div class="camera-frame">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas"></canvas>
+    <div class="placeholder" id="placeholder"><div class="camera-icon">◎</div><h2>Your preview starts here</h2><p>Select a look and allow camera access to see the virtual try-on. For best results, face a light source.</p></div>
+   </div>
+   <div class="preview-footer"><div class="status" id="status">Ready when you are · Camera access will be requested after selecting a look.</div><div class="preview-buttons"><button class="btn btn-outline" onclick="switchCamera()">↻ Flip camera</button><button class="btn btn-gold" onclick="saveImage()">↓ Save look</button></div></div>
+  </div>
+  <aside class="control-card">
+   <section class="control-section"><h3 class="section-label">01 / Choose your look</h3>
+    <div class="look-grid">
+     <button class="look active" data-effect="makeup" onclick="startMakeup('makeup')"><span class="look-icon">💄</span><strong>Everyday makeup</strong><small>Soft lip colour</small></button>
+     <button class="look" data-effect="princess" onclick="startMakeup('princess')"><span class="look-icon">✧</span><strong>Royal glow</strong><small>Lips + necklace</small></button>
+     <button class="look" data-effect="mustache" onclick="startMakeup('mustache')"><span class="look-icon">⌁</span><strong>Classic moustache</strong><small>Facial accessory</small></button>
+     <button class="look" data-effect="hipster" onclick="startMakeup('hipster')"><span class="look-icon">◉</span><strong>Beard & glasses</strong><small>Complete style</small></button>
+    </div>
+   </section>
+   <section class="control-section" id="shadeSection"><h3 class="section-label">02 / Choose a lip shade</h3>
+    <div class="shade-row">
+     <button class="shade active" data-color="ruby" aria-label="Ruby red" onclick="setColor('rgba(180,0,35,.48)','ruby')"></button>
+     <button class="shade" data-color="rose" aria-label="Rose pink" onclick="setColor('rgba(215,75,120,.46)','rose')"></button>
+     <button class="shade" data-color="nude" aria-label="Warm nude" onclick="setColor('rgba(190,125,92,.48)','nude')"></button>
+     <button class="shade" data-color="berry" aria-label="Berry" onclick="setColor('rgba(125,45,85,.48)','berry')"></button>
+     <button class="shade" data-color="coral" aria-label="Coral" onclick="setColor('rgba(230,105,85,.46)','coral')"></button>
+    </div><div class="shade-note" id="shadeName">Selected shade: Ruby</div>
+   </section>
+   <section class="control-section"><h3 class="section-label">03 / Studio actions</h3>
+    <div class="control-actions"><button class="btn btn-gold" onclick="saveImage()">Save photo ↓</button><button class="btn btn-outline" onclick="stopTryOn()">Stop camera</button></div>
+   </section>
+   <div class="tip">✦ <strong>Pro tip</strong><br>Keep your face centred, remove strong backlighting and hold your phone steady for the most accurate face tracking.</div>
+  </aside>
+ </section>
+</main>
+<div id="effectSelector"><div class="modal"><div class="kicker">Welcome to Sheshgiri</div><h2>What would you like to try?</h2><p>Choose a virtual look to start your camera experience. You can switch styles whenever you like.</p><div class="modal-grid">
+ <button class="modal-choice" onclick="startMakeup('makeup')"><strong>💄 Everyday makeup</strong><span>Explore lip shades</span></button>
+ <button class="modal-choice" onclick="startMakeup('princess')"><strong>✧ Royal glow</strong><span>Makeup and necklace</span></button>
+ <button class="modal-choice" onclick="startMakeup('mustache')"><strong>⌁ Classic moustache</strong><span>Try a new style</span></button>
+ <button class="modal-choice" onclick="startMakeup('hipster')"><strong>◉ Beard & glasses</strong><span>Complete your look</span></button>
+ </div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const video=document.getElementById('video'),canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d');
+const statusEl=document.getElementById('status'),placeholder=document.getElementById('placeholder');
+let lipstickColor='rgba(180,0,35,.48)',selectedEffect=null,camera=null,stream=null,facingMode='user',running=false,faceMesh=null,processing=false;
+const asset=(name)=>{const im=new Image();im.src='assets/'+name;return im;};
+const necklaceImg=asset('necklace.png'),mustacheImg=asset('mustache.png'),beardImg=asset('beard.png'),glassesImg=asset('glasses.png');
+function showSelector(){document.getElementById('effectSelector').style.display='flex';}
+function toast(message){const t=document.getElementById('toast');t.textContent=message;t.style.display='block';setTimeout(()=>t.style.display='none',2300);}
+function setColor(color,name){lipstickColor=color;document.querySelectorAll('.shade').forEach(b=>b.classList.toggle('active',b.dataset.color===name));document.getElementById('shadeName').textContent='Selected shade: '+name.charAt(0).toUpperCase()+name.slice(1);}
+function updateEffectUI(effect){document.querySelectorAll('.look').forEach(b=>b.classList.toggle('active',b.dataset.effect===effect));document.getElementById('shadeSection').style.display=(effect==='makeup'||effect==='princess')?'block':'none';document.getElementById('previewMode').textContent=({makeup:'Everyday makeup',princess:'Royal glow',mustache:'Classic moustache',hipster:'Beard & glasses'})[effect];}
+async function startMakeup(effect){
+ selectedEffect=effect;updateEffectUI(effect);document.getElementById('effectSelector').style.display='none';
+ if(running){statusEl.textContent='Look changed · Face tracking is active.';return;}
+ await startCamera();
+}
+async function startCamera(){
+ try{
+  if(!window.isSecureContext)throw new Error('Camera access needs HTTPS. Use your current ngrok HTTPS address or localhost.');
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera API is unavailable in this browser.');
+  statusEl.textContent='Requesting camera permission…';
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facingMode},width:{ideal:960},height:{ideal:720}}});
+  video.srcObject=stream;await video.play();
+  canvas.width=video.videoWidth||960;canvas.height=video.videoHeight||720;placeholder.style.display='none';running=true;
+  if(!window.FaceMesh)throw new Error('Face tracking library did not load. Check your internet connection and refresh.');
+  faceMesh=new FaceMesh({locateFile:file=>`https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${file}`});
+  faceMesh.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.55,minTrackingConfidence:.55});
+  faceMesh.onResults(drawResults);
+  camera=new Camera(video,{onFrame:async()=>{if(running&&!processing){processing=true;try{await faceMesh.send({image:video});}catch(e){console.error(e);}processing=false;}},width:960,height:720});
+  camera.start();statusEl.textContent='Camera active · Centre your face in the frame.';toast('Camera connected');
+ }catch(err){console.error(err);statusEl.textContent=err.message||'Could not start camera. Check browser permissions.';placeholder.style.display='flex';showSelector();if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}running=false;}
+}
+function drawResults(results){
+ if(!running||!video.videoWidth)return;
+ if(canvas.width!==video.videoWidth||canvas.height!==video.videoHeight){canvas.width=video.videoWidth;canvas.height=video.videoHeight;}
+ ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();ctx.translate(canvas.width,0);ctx.scale(-1,1);ctx.drawImage(video,0,0,canvas.width,canvas.height);
+ const face=results.multiFaceLandmarks?.[0];
+ if(face){
+  const p=i=>({x:face[i].x*canvas.width,y:face[i].y*canvas.height});
+  if(selectedEffect==='makeup'||selectedEffect==='princess'){
+   const lip=[61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146];
+   ctx.beginPath();lip.forEach((i,n)=>{const q=p(i);n?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);});ctx.closePath();ctx.fillStyle=lipstickColor;ctx.fill();
+  }
+  if(selectedEffect==='princess'&&necklaceImg.complete&&necklaceImg.naturalWidth){
+   const l=p(234),r=p(454),chin=p(152),w=Math.abs(r.x-l.x)*1.3,h=w*.5;ctx.drawImage(necklaceImg,(l.x+r.x)/2-w/2,chin.y-h*.18,w,h);
+  }
+  if((selectedEffect==='mustache'||selectedEffect==='hipster')&&mustacheImg.complete&&mustacheImg.naturalWidth){
+   const l=p(33),r=p(263),nose=p(2),w=Math.abs(r.x-l.x)*1.35,h=w*.32;ctx.drawImage(mustacheImg,(l.x+r.x)/2-w/2,nose.y-h*.28,w,h);
+  }
+  if(selectedEffect==='hipster'){
+   const l=p(234),r=p(454),chin=p(152),mouth=p(13),eyeL=p(33),eyeR=p(263),w=Math.abs(r.x-l.x)*1.15,h=Math.max(0,chin.y-mouth.y)*1.45,angle=Math.atan2(eyeR.y-eyeL.y,eyeR.x-eyeL.x);
+   if(beardImg.complete&&beardImg.naturalWidth){ctx.save();ctx.translate((l.x+r.x)/2,mouth.y);ctx.rotate(angle);ctx.drawImage(beardImg,-w/2,0,w,h);ctx.restore();}
+   const gw=Math.abs(eyeR.x-eyeL.x)*2.15,gh=gw*.43;if(glassesImg.complete&&glassesImg.naturalWidth)ctx.drawImage(glassesImg,(l.x+r.x)/2-gw/2,eyeL.y-gh/2,gw,gh);
+  }
+ }
+ ctx.restore();
+}
+async function stopTryOn(){
+ running=false;if(camera){try{camera.stop();}catch(e){}camera=null;}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}if(faceMesh){try{await faceMesh.close();}catch(e){}faceMesh=null;}
+ ctx.clearRect(0,0,canvas.width,canvas.height);placeholder.style.display='flex';document.getElementById('previewMode').textContent='Camera stopped';statusEl.textContent='Camera stopped · Choose a look to start again.';toast('Camera stopped');
+}
+async function switchCamera(){if(!running){toast('Start a look before switching camera');return;}facingMode=facingMode==='user'?'environment':'user';await stopTryOn();await startCamera();}
+function saveImage(){if(!canvas.width||!running){toast('Start the camera before saving your look');return;}const a=document.createElement('a');a.download='forma-virtual-try-on.png';a.href=canvas.toDataURL('image/png');a.click();}
+window.addEventListener('pagehide',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());});
+</script>
+</body></html>

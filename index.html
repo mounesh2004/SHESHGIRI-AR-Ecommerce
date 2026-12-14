@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a16"><title>SHESHGIRI | AR E-Commerce Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--bg:#0d1712;--panel:#17271e;--line:#ffffff17;--text:#f4f7f2;--muted:#aab8ad;--gold:#d5b77d;--green:#bdd2c1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#31513d,#14231a 45%,#0b130e 85%);font-family:'DM Sans',sans-serif;color:var(--text)}
+a{text-decoration:none;color:inherit}.nav{height:76px;padding:0 clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b130e88;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px;font:800 16px Manrope;letter-spacing:2px}.brand-mark{width:38px;height:38px;display:grid;place-items:center;background:var(--gold);color:#17231b;border-radius:12px}
+.brand small{display:block;font:600 9px 'DM Sans';color:var(--muted);letter-spacing:2px;margin-top:3px}.nav-tag{font-size:11px;letter-spacing:1.5px;color:var(--green);border:1px solid #61786666;border-radius:999px;padding:10px 14px}
+.hero{max-width:1200px;margin:auto;padding:78px 24px 34px;text-align:center}.eyebrow{font-size:10px;letter-spacing:3px;font-weight:800;color:var(--gold);text-transform:uppercase}.hero h1{font:800 clamp(36px,6vw,66px)/1.05 Manrope;letter-spacing:-2.8px;margin:17px auto 15px;max-width:850px}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{max-width:610px;margin:0 auto;color:var(--muted);font-size:15px;line-height:1.8}
+.experiences{max-width:1050px;margin:30px auto 0;padding:0 24px 70px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.experience{position:relative;min-height:410px;border:1px solid var(--line);border-radius:25px;overflow:hidden;background:#17251c;box-shadow:0 24px 70px #0004;isolation:isolate;transition:transform .25s,border-color .25s}.experience:hover{transform:translateY(-5px);border-color:#d5b77d88}
+.experience:before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transition:transform .5s}.experience:hover:before{transform:scale(1.04)}
+.experience.furniture:before{background-image:url('assets/furniture-bg.jpg')}.experience.beauty:before{background-image:url('assets/makeup-bg.png')}
+.experience:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#101a1640 0%,#101a16d9 68%,#101a16f5 100%)}
+.card-content{position:absolute;inset:auto 28px 28px}.card-kicker{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:800}.card-content h2{font:800 30px Manrope;margin:10px 0}.card-content p{font-size:13px;line-height:1.7;color:#d1dbd3;max-width:360px;margin:0 0 20px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#1a261d;border-radius:999px;padding:13px 19px;font-size:12px;font-weight:800;transition:.2s}.cta:hover{background:#e4cc9b;transform:translateY(-2px)}.arrow{font-size:17px}
+.footer{max-width:1050px;margin:0 auto;padding:0 24px 35px;display:flex;justify-content:space-between;gap:15px;color:#839488;font-size:11px;border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:700px){.nav{height:66px}.nav-tag{font-size:9px}.hero{padding:55px 20px 20px}.hero h1{letter-spacing:-1.5px}.experiences{grid-template-columns:1fr;gap:15px;padding:0 15px 45px}.experience{min-height:340px;border-radius:20px}.card-content{inset:auto 21px 22px}.card-content h2{font-size:26px}.footer{flex-direction:column;text-align:center}}
+</style></head><body>
+<header class="nav"><a class="brand" href="index.html"><span class="brand-mark">S</span><span>SHESHGIRI<small>AR COMMERCE STUDIO</small></span></a><span class="nav-tag">IMMERSIVE SHOPPING · 01</span></header>
+<section class="hero"><div class="eyebrow">A new way to experience products</div><h1>Try it before you <em>choose it.</em></h1><p>Bring products closer to real life. Explore furniture in your space and experiment with beauty looks through an interactive camera experience.</p></section>
+<main class="experiences">
+<a class="experience furniture" href="furniture.html"><div class="card-content"><div class="card-kicker">01 / HOME & LIVING</div><h2>Furniture Studio</h2><p>Preview furniture in your room. Upload a space or use your camera, then position pieces to explore your layout.</p><span class="cta">Explore furniture <span class="arrow">↗</span></span></div></a>
+<a class="experience beauty" href="makeup.html"><div class="card-content"><div class="card-kicker">02 / BEAUTY & STYLE</div><h2>Virtual Beauty Studio</h2><p>Discover your look with live makeup effects, lipstick shades and playful face accessories.</p><span class="cta">Enter beauty studio <span class="arrow">↗</span></span></div></a>
+</main>
+<footer class="footer"><span>SHESHGIRI · AR E-COMMERCE PLATFORM</span><span>Project by Mounesh · Nagaraj · Praneel · Roshan</span></footer>
+</body></html>

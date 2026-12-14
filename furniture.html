@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101a16">
+<title>Furniture Studio | Sheshgiri</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--bg:#0d1712;--panel:#17271e;--line:#ffffff17;--text:#f4f7f2;--muted:#aab8ad;--gold:#d5b77d;--green:#bdd2c1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 55% -15%,#304d39,#14231a 43%,#0b130e 85%);font-family:'DM Sans',sans-serif;color:var(--text)}
+button{font:inherit;cursor:pointer;border:0}.topbar{height:72px;padding:0 clamp(16px,4vw,55px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b130e88;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font:800 15px Manrope;letter-spacing:2px}.brand-mark{width:36px;height:36px;display:grid;place-items:center;background:var(--gold);color:#17231b;border-radius:11px}.brand small{display:block;font:600 9px 'DM Sans';color:var(--muted);letter-spacing:2px;margin-top:3px}
+.back{color:#d9e4dc;text-decoration:none;font-size:12px;padding:10px 14px;border:1px solid #ffffff25;border-radius:999px}.main{max-width:1280px;margin:auto;padding:34px clamp(13px,3vw,38px) 55px}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:2.6px;color:var(--gold);font-weight:800}.intro h1{font:800 clamp(29px,4vw,43px)/1.1 Manrope;letter-spacing:-1.5px;margin:9px 0}.intro p{margin:0;color:var(--muted);font-size:13px;line-height:1.7;max-width:600px}
+.live{white-space:nowrap;border:1px solid #496353;background:#1b3024;color:#c5d9ca;border-radius:999px;padding:9px 13px;font-size:10px;font-weight:700}.live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8fcea2;margin-right:7px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:17px;align-items:start}.preview,.sidebar{background:linear-gradient(145deg,#17271e,#111c16);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 70px #0003}
+.preview{padding:13px;min-width:0}.preview-head{display:flex;align-items:center;justify-content:space-between;padding:3px 4px 12px}.preview-head strong{font:700 13px Manrope}.preview-head span{font-size:10px;color:var(--muted)}
+.stage{position:relative;background:radial-gradient(ellipse at center,#293b2e,#0b120d);border-radius:15px;overflow:hidden;min-height:300px;display:grid;place-items:center}
+#canvas{width:100%;height:auto;display:block;touch-action:none;max-height:70vh;object-fit:contain}
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;pointer-events:none}.camera-icon{width:58px;height:58px;border:1px solid #617465;border-radius:18px;display:grid;place-items:center;font-size:25px;background:#ffffff0a;margin-bottom:14px}.empty h2{font:700 16px Manrope;margin:0 0 7px}.empty p{font-size:11px;color:var(--muted);line-height:1.6;max-width:290px;margin:0}
+.preview-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 3px 1px}.status{font-size:10px;color:var(--muted);line-height:1.5}
+.sidebar{padding:19px;display:flex;flex-direction:column;gap:19px}.section{border-bottom:1px solid var(--line);padding-bottom:17px}.section:last-child{border:0;padding:0}.section h3{font:700 12px Manrope;margin:0 0 12px}.section small{display:block;color:var(--muted);font-size:10px;margin-top:-5px;margin-bottom:12px;line-height:1.5}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;padding:11px 14px;border-radius:999px;font-size:11px;font-weight:700;transition:.2s}.gold{background:var(--gold);color:#19241c}.gold:hover{background:#e4cc9b;transform:translateY(-1px)}.outline{background:transparent;border:1px solid #596c5e;color:#f2f5f0}.outline:hover{background:#ffffff12}.soft{background:#203328;border:1px solid #38513f;color:#e4eee5}.soft:hover{background:#294333}
+.full{width:100%}.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tool-grid .btn{width:100%}.file-label{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:13px;background:#203328;border:1px solid #38513f;color:#e4eee5;font-size:11px;font-weight:700;cursor:pointer}.file-label:hover{background:#294333}
+.product-grid{grid-template-columns:1fr 1fr}.product-btn{min-height:66px;justify-content:flex-start;text-align:left;padding:7px 9px;gap:8px;font-size:10px}.product-thumb{width:48px;height:48px;object-fit:contain;flex:0 0 48px;background:#ffffff0a;border-radius:9px;padding:3px}.product-btn:hover .product-thumb{background:#ffffff18}.resize-row{display:grid;grid-template-columns:42px 1fr 42px;gap:9px;align-items:center}.resize-row input{width:100%;accent-color:var(--gold);cursor:pointer}.scale-readout{font-size:10px;color:var(--gold);margin-top:9px;font-weight:700}.resize-row .btn{padding:10px}.tip{border:1px solid #34483a;background:#1a2c20;border-radius:13px;padding:12px;color:#b6c6b9;font-size:10px;line-height:1.6}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:15px}.tip{grid-column:1/-1}}
+@media(max-width:600px){.topbar{height:63px}.main{padding:23px 11px 35px}.intro{display:block}.live{display:inline-block;margin-top:12px}.preview{padding:8px;border-radius:17px}.stage{min-height:270px}.sidebar{display:flex;padding:15px;border-radius:17px}.preview-foot{align-items:flex-start;flex-direction:column}.btn{padding:11px 10px}.layout{gap:12px}}
+</style></head><body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">S</span><span>SHESHGIRI<small>HOME & LIVING STUDIO</small></span></a><a class="back" href="index.html">← Back to home</a></header>
+<main class="main">
+<section class="intro"><div><div class="eyebrow">01 / INTERIOR VISUALISER</div><h1>Make your space feel like home.</h1><p>Preview furniture in your room. Start your camera or upload a photo, add furniture and drag each piece to find the right place.</p></div><div class="live"><i></i>INTERACTIVE ROOM STUDIO</div></section>
+<section class="layout">
+<div class="preview"><div class="preview-head"><strong>Your room preview</strong><span id="modeLabel">WAITING FOR ROOM</span></div>
+<div class="stage"><canvas id="canvas" width="1000" height="650"></canvas><div class="empty" id="placeholder"><div class="camera-icon">⌂</div><h2>Your room, reimagined.</h2><p>Open the camera or upload a room photo to begin placing furniture in your space.</p></div></div>
+<div class="preview-foot"><div class="status" id="status">Ready to create · Choose a camera view or upload a room image.</div><button class="btn outline" onclick="clearFurniture()">Clear furniture</button></div></div>
+<aside class="sidebar">
+<section class="section"><h3>01 / Set your room</h3><div class="btn-grid"><button class="btn gold" onclick="openCamera()">◎ Open camera</button><label class="file-label">＋ Upload photo<input id="roomUpload" type="file" accept="image/*" hidden></label></div></section>
+<section class="section"><h3>02 / Add furniture</h3><small>Select a piece to place it in the room. Drag it with your mouse or finger.</small><div class="tool-grid product-grid">
+<button class="btn soft product-btn" onclick="addFurniture('sofa')"><img class="product-thumb" src="assets/sofa.png" alt="">Classic sofa</button>
+<button class="btn soft product-btn" onclick="addFurniture('sofaModern')"><img class="product-thumb" src="assets/sofa_modern.png" alt="">Modern sofa</button>
+<button class="btn soft product-btn" onclick="addFurniture('chair')"><img class="product-thumb" src="assets/chair.png" alt="">Accent chair</button>
+<button class="btn soft product-btn" onclick="addFurniture('loungeChair')"><img class="product-thumb" src="assets/lounge_chair.png" alt="">Lounge chair</button>
+<button class="btn soft product-btn" onclick="addFurniture('diningChair')"><img class="product-thumb" src="assets/dining_chair.png" alt="">Dining chair</button>
+<button class="btn soft product-btn" onclick="addFurniture('table')"><img class="product-thumb" src="assets/table.png" alt="">Side table</button>
+<button class="btn soft product-btn" onclick="addFurniture('coffeeTable')"><img class="product-thumb" src="assets/coffee_table.png" alt="">Coffee table</button>
+<button class="btn soft product-btn" onclick="addFurniture('floorLamp')"><img class="product-thumb" src="assets/floor_lamp.png" alt="">Floor lamp</button>
+<button class="btn soft product-btn" onclick="addFurniture('plant')"><img class="product-thumb" src="assets/indoor_plant.png" alt="">Indoor plant</button>
+<button class="btn soft" onclick="undoFurniture()">↶ Undo last</button></div></section>
+<section class="section"><h3>03 / Arrange & save</h3><div class="tool-grid"><button class="btn outline" onclick="rotateLast(-0.15)">↶ Rotate left</button><button class="btn outline" onclick="rotateLast(0.15)">↷ Rotate right</button><button class="btn outline" onclick="removeSelected()">Remove selected</button><button class="btn gold" onclick="saveImage()">↓ Save design</button></div></section>
+<section class="section"><h3>04 / Resize selected item</h3><small>Select a furniture piece in the preview, then adjust its size.</small><div class="resize-row"><button class="btn soft" onclick="nudgeScale(-0.1)">−</button><input id="scaleSlider" type="range" min="25" max="250" value="100" step="5" oninput="scaleSelected(this.value)"><button class="btn soft" onclick="nudgeScale(0.1)">＋</button></div><div class="scale-readout" id="scaleReadout">100% · Select an item</div></section>
+<div class="tip">✦ <strong>Design tip</strong><br>Use a clear, well-lit room photo. Select a furniture piece and drag it to position. You can rotate the most recently selected piece.</div>
+</aside></section></main>
+<script>
+const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d'),video=document.createElement('video');
+video.autoplay=true;video.playsInline=true;video.muted=true;
+let stream=null,mode=null,roomImg=null,items=[],selected=null,dragging=null,offsetX=0,offsetY=0,raf=0;
+const assets={
+ sofa:'assets/sofa.png',sofaModern:'assets/sofa_modern.png',
+ chair:'assets/chair.png',loungeChair:'assets/lounge_chair.png',diningChair:'assets/dining_chair.png',
+ table:'assets/table.png',coffeeTable:'assets/coffee_table.png',
+ floorLamp:'assets/floor_lamp.png',plant:'assets/indoor_plant.png'
+};
+const placeholder=document.getElementById('placeholder'),statusEl=document.getElementById('status');
+function setStatus(s){statusEl.textContent=s;}
+function fitCanvas(w,h){const maxW=1400,scale=Math.min(1,maxW/w);canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);draw();}
+async function openCamera(){
+ try{
+  stopCamera();if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera is unavailable. Use localhost or an HTTPS address.');
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:900}}});
+  video.srcObject=stream;await video.play();mode='camera';roomImg=null;fitCanvas(video.videoWidth||1000,video.videoHeight||700);
+  placeholder.style.display='none';document.getElementById('modeLabel').textContent='LIVE CAMERA';setStatus('Camera connected · Add furniture and drag it into position.');drawLoop();
+ }catch(e){setStatus(e.message||'Could not access camera. Check browser permission.');}
+}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}cancelAnimationFrame(raf);}
+function drawLoop(){if(mode!=='camera')return;draw();raf=requestAnimationFrame(drawLoop);}
+document.getElementById('roomUpload').addEventListener('change',e=>{
+ const file=e.target.files?.[0];if(!file)return;const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{stopCamera();roomImg=img;mode='image';fitCanvas(img.naturalWidth,img.naturalHeight);placeholder.style.display='none';document.getElementById('modeLabel').textContent='ROOM PHOTO';setStatus('Room photo loaded · Add furniture and drag it into position.');};img.src=url;
+});
+function addFurniture(type){
+ if(!mode){setStatus('First open the camera or upload a room photo.');return;}
+ const img=new Image();img.onload=()=>{const ratios={sofa:.46,sofaModern:.48,chair:.25,loungeChair:.30,diningChair:.24,table:.30,coffeeTable:.37,floorLamp:.20,plant:.24};const ratio=ratios[type]||.30,w=canvas.width*ratio,h=w*(img.naturalHeight/img.naturalWidth);
+ const item={img,x:canvas.width/2-w/2,y:canvas.height*.58-h/2,w,h,baseW:w,baseH:h,scale:1,rot:0,type};items.push(item);selected=item;updateScaleUI();draw();setStatus(type.charAt(0).toUpperCase()+type.slice(1)+' added · Drag to position or resize with the scale control.');};img.onerror=()=>setStatus('Could not load '+type+' image. Check the assets folder.');img.src=assets[type];
+}
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ if(mode==='camera'&&video.readyState>=2)ctx.drawImage(video,0,0,canvas.width,canvas.height);
+ else if(mode==='image'&&roomImg)ctx.drawImage(roomImg,0,0,canvas.width,canvas.height);
+ items.forEach(o=>{ctx.save();ctx.translate(o.x+o.w/2,o.y+o.h/2);ctx.rotate(o.rot);ctx.drawImage(o.img,-o.w/2,-o.h/2,o.w,o.h);ctx.restore();if(o===selected){ctx.save();ctx.strokeStyle='#d5b77d';ctx.lineWidth=Math.max(2,canvas.width/500);ctx.setLineDash([8,6]);ctx.strokeRect(o.x,o.y,o.w,o.h);ctx.restore();}});
+}
+function updateScaleUI(){
+ const slider=document.getElementById('scaleSlider'),readout=document.getElementById('scaleReadout');
+ if(!selected){slider.value=100;readout.textContent='100% · Select an item';return;}
+ slider.value=Math.round((selected.scale||1)*100);
+ readout.textContent=slider.value+'% · '+selected.type;
+}
+function scaleSelected(value){
+ if(!selected){setStatus('Select a furniture item in the preview first.');updateScaleUI();return;}
+ const next=Math.max(.25,Math.min(2.5,Number(value)/100));
+ const cx=selected.x+selected.w/2,cy=selected.y+selected.h/2;
+ selected.w=selected.baseW*next;selected.h=selected.baseH*next;
+ selected.x=cx-selected.w/2;selected.y=cy-selected.h/2;selected.scale=next;
+ document.getElementById('scaleReadout').textContent=Math.round(next*100)+'% · '+selected.type;draw();
+}
+function nudgeScale(delta){
+ if(!selected){setStatus('Select a furniture item in the preview first.');return;}
+ const next=Math.max(.25,Math.min(2.5,(selected.scale||1)+delta));
+ document.getElementById('scaleSlider').value=Math.round(next*100);scaleSelected(Math.round(next*100));
+}
+function rotateLast(v){const o=selected||items[items.length-1];if(!o)return;o.rot+=v;draw();}
+function undoFurniture(){const o=items.pop();if(o===selected)selected=items[items.length-1]||null;updateScaleUI();draw();}
+function removeSelected(){if(!selected)return;items=items.filter(o=>o!==selected);selected=items[items.length-1]||null;updateScaleUI();draw();}
+function clearFurniture(){items=[];selected=null;updateScaleUI();draw();setStatus('Furniture cleared. Add new pieces whenever you are ready.');}
+function saveImage(){if(!mode){setStatus('Open a camera or room photo before saving.');return;}draw();const a=document.createElement('a');a.download='forma-room-design.png';a.href=canvas.toDataURL('image/png');a.click();}
+function pointer(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
+canvas.addEventListener('pointerdown',e=>{const p=pointer(e);for(let i=items.length-1;i>=0;i--){const o=items[i];if(p.x>=o.x&&p.x<=o.x+o.w&&p.y>=o.y&&p.y<=o.y+o.h){selected=o;dragging=o;offsetX=p.x-o.x;offsetY=p.y-o.y;canvas.setPointerCapture(e.pointerId);updateScaleUI();draw();break;}}});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;const p=pointer(e);dragging.x=p.x-offsetX;dragging.y=p.y-offsetY;draw();});
+function endDrag(){dragging=null;}canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
+window.addEventListener('pagehide',stopCamera);draw();
+</script></body></html>
