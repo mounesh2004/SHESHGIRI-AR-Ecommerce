@@ -61,7 +61,22 @@ h1{font:800 clamp(29px,4vw,43px)/1.08 Manrope,sans-serif;letter-spacing:-1.7px;m
 .modal-choice:hover{background:#dce9df}.modal-choice strong{display:block;font-size:13px}.modal-choice span{display:block;color:#64756a;font-size:11px;margin-top:5px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#eaf3eb;color:#1e4a2d;padding:12px 17px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 10px 35px #0004;z-index:80;display:none}
 @media(max-width:900px){.studio{grid-template-columns:1fr}.control-card{display:grid;grid-template-columns:1fr 1fr;gap:18px}.control-section{border:0;padding:0}.tip{grid-column:1/-1}}
-@media(max-width:600px){.topbar{height:64px;padding:0 15px}.top-link{display:none}.main{padding:25px 12px 35px}.intro{display:block;margin-bottom:18px}.live-pill{display:inline-flex;margin-top:14px}.preview-card{padding:9px;border-radius:18px}.camera-frame{aspect-ratio:3/4;min-height:320px}.preview-footer{align-items:flex-start;flex-direction:column}.control-card{display:flex;padding:17px;border-radius:18px;gap:18px}.control-section{border-bottom:1px solid var(--line);padding-bottom:17px}.modal{padding:23px 19px}.modal h2{font-size:24px}.look-grid{gap:8px}.look{min-height:78px}}
+@media(max-width:600px){
+ .topbar{height:58px;padding:0 12px}.brand{font-size:13px;gap:8px}.brand-icon{width:31px;height:31px}.brand small{font-size:8px}.top-actions .btn{padding:9px 11px;font-size:10px}
+ .main{padding:17px 10px 46dvh}.intro{display:block;margin-bottom:12px}.kicker{font-size:9px}h1{font-size:27px;letter-spacing:-1px;margin:7px 0 5px}.intro p{font-size:11px;line-height:1.45}.live-pill{display:inline-flex;margin-top:9px;padding:7px 10px;font-size:9px}
+ .studio{display:block}.preview-card{padding:7px;border-radius:15px}.preview-head{padding:2px 3px 8px}.preview-head strong{font-size:11px}.preview-head span{font-size:9px}
+ .camera-frame{aspect-ratio:4/3;min-height:190px;height:38dvh;max-height:38dvh;border-radius:11px}.placeholder{padding:12px}.camera-icon{width:42px;height:42px;font-size:20px;margin-bottom:9px}.placeholder h2{font-size:14px}.placeholder p{font-size:10px;max-width:240px}
+ .preview-footer{padding:8px 3px 2px;align-items:center;flex-direction:row}.status{font-size:9px;max-width:62%}.preview-buttons{gap:5px}.preview-buttons .btn{padding:8px 10px;font-size:10px}
+ /* Keep the makeup controls docked above the phone navigation bar. */
+ .control-card{position:fixed;z-index:40;left:8px;right:8px;bottom:calc(7px + env(safe-area-inset-bottom));max-height:43dvh;overflow-y:auto;overscroll-behavior:contain;padding:11px 12px;border-radius:17px;display:flex;flex-direction:column;gap:10px;background:rgba(18,31,23,.97);backdrop-filter:blur(18px);box-shadow:0 12px 45px #0009}
+ .control-section{border-bottom:1px solid var(--line);padding:0 0 9px}.section-label{font-size:10px;margin:0 0 7px}
+ .look-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.look{min-height:62px;padding:7px 5px;border-radius:10px;text-align:center}.look-icon{font-size:16px;margin-bottom:3px}.look strong{font-size:9px;line-height:1.2}.look small{display:none}
+ .shade-row{gap:12px}.shade{width:29px;height:29px}.shade-note{font-size:9px;margin-top:5px}
+ .control-actions{grid-template-columns:1.3fr 1fr;gap:7px}.control-actions .btn{padding:10px 7px;font-size:10px}
+ .tip{display:none}
+ .modal{padding:20px 16px;border-radius:18px}.modal h2{font-size:22px}.modal p{font-size:11px;margin-bottom:13px}.modal-grid{gap:7px}.modal-choice{padding:11px;border-radius:11px}.modal-choice strong{font-size:11px}.modal-choice span{font-size:9px}
+ .toast{bottom:calc(44dvh + 16px);font-size:10px;max-width:90%;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -103,7 +118,7 @@ h1{font:800 clamp(29px,4vw,43px)/1.08 Manrope,sans-serif;letter-spacing:-1.7px;m
     </div><div class="shade-note" id="shadeName">Selected shade: Ruby</div>
    </section>
    <section class="control-section"><h3 class="section-label">03 / Studio actions</h3>
-    <div class="control-actions"><button class="btn btn-gold" onclick="saveImage()">Save photo ↓</button><button class="btn btn-outline" onclick="stopTryOn()">Stop camera</button></div>
+    <div class="control-actions"><button class="btn btn-gold" onclick="saveImage()">↓ Save photo</button><button class="btn btn-outline" onclick="stopTryOn()">Stop camera</button></div>
    </section>
    <div class="tip">✦ <strong>Pro tip</strong><br>Keep your face centred, remove strong backlighting and hold your phone steady for the most accurate face tracking.</div>
   </aside>
